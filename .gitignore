@@ -52,4 +52,6 @@ dist.tar.gz
 .findImage_index.json
 
 # temp files
-text.txt
+text.txt# Python
+__pycache__/
+*.pyc
