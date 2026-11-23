@@ -112,6 +112,13 @@ def wrong_cells(board, given, solution):
             if board[r][c] and not given[r][c] and board[r][c] != solution[r][c]}
 
 
+def completed_numbers(board, solution):
+    """Digits whose nine cells are all filled correctly."""
+    return [n for n in range(1, 10)
+            if sum(board[r][c] == n == solution[r][c]
+                   for r in range(9) for c in range(9)) == 9]
+
+
 class Game:
     def __init__(self, difficulty):
         self.difficulty = difficulty
@@ -138,6 +145,8 @@ def main():
         os.system("cls" if os.name == "nt" else "clear")
         print(f"Sudoku ({game.difficulty})\n")
         print(render(game.board, game.given, wrong))
+        done = completed_numbers(game.board, game.solution)
+        print("\nCompleted: " + (" ".join(map(str, done)) if done else "none"))
         print(f"\n{msg}\n")
         wrong, msg = set(), ""
         if game.solved():
